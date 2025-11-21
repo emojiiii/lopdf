@@ -838,6 +838,40 @@ For more examples, see:
 
   Yes! lopdf can read and parse object streams from existing PDFs. Use the `Document::load()` method to open any PDF, and lopdf will automatically handle object streams if present. See the examples directory for analysis tools.
 
+## WASM
+
+```bash
+wasm-pack build --target web --out-dir pkg --features wasm_js --release
+```
+构建选项说明：
+
+  - wasm-pack build - 构建WASM包
+  - --target web - 目标为Web环境（生成可直接在浏览器中使用的模块）
+  - --out-dir pkg - 输出目录为 pkg/
+  - --features wasm_js - 启用WASM特性（包含 wasm-bindgen 和相关依赖）
+
+  如果要优化构建（发布版本）：
+
+  wasm-pack build --target web --out-dir pkg --features wasm_js --release
+
+  构建后的文件结构：
+
+  pkg/
+  ├── lopdf.d.ts          # TypeScript类型定义
+  ├── lopdf.js            # JavaScript绑定文件
+  ├── lopdf_bg.wasm       # WebAssembly模块
+  ├── lopdf_bg.wasm.d.ts  # WASM类型定义
+  ├── package.json        # NPM包配置
+  ├── demo.html           # 演示页面
+  ├── WASM_README.md      # 使用文档
+  └── README.md           # 原始项目README
+
+  注意事项：
+
+  1. 确保Rust环境：需要安装Rust和wasm-pack
+  2. 目标环境：web 目标生成ES6模块，适合现代浏览器
+  3. 特性依赖：必须启用 wasm_js 特性才能正常工作
+
 ## License
 
 lopdf is available under the MIT license, with the exception of the Montserrat font.

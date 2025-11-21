@@ -16,6 +16,9 @@ repository = "https://github.com/J-F-Liu/lopdf.git"
 version = "0.38.0"
 rust-version = "1.85"
 
+[lib]
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
 aes = "0.8.4"
 bitflags = "2.8.0"
@@ -48,6 +51,8 @@ time = { version = "0.3", features = [
     "parsing",
 ], optional = true }
 tokio = { version = "1", features = ["fs", "io-util"], optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+js-sys = { version = "0.3", optional = true }
 weezl = "0.1"
 ttf-parser = "0.25.1"
 
@@ -66,7 +71,7 @@ chrono = ["dep:chrono"]
 default = ["chrono", "jiff", "rayon", "time"]
 embed_image = ["image"]
 jiff = ["dep:jiff"]
-wasm_js = ["getrandom/wasm_js"]
+wasm_js = ["getrandom/wasm_js", "wasm-bindgen", "js-sys"]
 serde = ["dep:serde"]
 time = ["dep:time"]
 

@@ -48,6 +48,9 @@ pub use object_stream::{ObjectStream, ObjectStreamBuilder, ObjectStreamConfig};
 pub use outlines::Outline;
 pub use reader::Reader;
 pub use save_options::{SaveOptions, SaveOptionsBuilder};
+
+#[cfg(feature = "wasm_js")]
+pub mod wasm;
 pub use toc::Toc;
 
 pub use parser_aux::substr;
